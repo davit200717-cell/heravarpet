@@ -48,7 +48,7 @@ function render(){
     <div class="tiles">${big.map(([h,i,t])=>`<a class="tile" href="${h}"><span>${i}</span>${t}</a>`).join('')}</div>
     <h2>Բոլոր բաժինները</h2>${G.map(([i,t,ids])=>`<details class="group"><summary><span>${i}</span>${t}<small>${ids.length}</small></summary>${ids.map(id=>SITE.find(x=>x.id===id)).filter(Boolean).map(x=>`<a href="${href(x)}"><span>${x.icon}</span>${x.title}</a>`).join('')}</details>`).join('')}
     <div class="daily"><b>🌿 Օրվա խորհուրդը</b><p>${TIPS[Math.floor(Date.now()/864e5)%TIPS.length]}</p></div>
-    <p class="links"><a href="#/liked">👍 Հավանած (${likes.size})</a><a href="#/learn/progress">📈 Իմ առաջընթացը</a></p></div>`;
+    <p class="links"><a href="#/liked">👍 Հավանած (${likes.size})</a><a href="#/learn/progress">📈 Իմ առաջընթացը</a><a href="card.html">💳 Վիզիտկա</a></p></div>`;
     askBox(main.querySelector('#askbox'));
   }else if(!p){
     main.innerHTML=`<h1>${s.icon} ${s.title}</h1><p>${s.intro}</p><div class="grid">${s.pages.map(y=>`<a class="card" href="${href(s,y)}"><b>${y.title}</b>${done.has(s.id+'/'+y.id)?' <span class="ok">✓</span>':''}</a>`).join('')}</div>`;

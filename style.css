@@ -145,3 +145,10 @@ textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid va
 :root[data-theme=light] .group summary small{color:#2f4638}
 :root[data-theme=light] .group summary::after{color:#fff}
 :root[data-theme=light] button.on,:root[data-theme=light] nav a.on{background:#4f7a63;color:#fff}
+#langmenu{position:fixed;top:70px;right:8px;z-index:10;display:flex;flex-direction:column;gap:6px;padding:10px;background:var(--card);border:2px solid var(--gold);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#langmenu[hidden]{display:none}
+#langmenu button{text-align:left}
+#langmenu [aria-pressed=true]{border:3px solid var(--wine);font-weight:bold}
+@media(max-width:600px){header .logo .name{display:none}header{gap:4px}header button,header .btn{padding-left:6px;padding-right:6px}#search{min-width:0}}
+select{max-width:100%}
+@media(max-width:600px){header #home{display:none}}
