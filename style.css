@@ -128,3 +128,12 @@ textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid va
 .group summary small{margin-left:auto;font-weight:normal;color:var(--mut);font-size:14px}
 .group a{display:flex;gap:12px;padding:12px 18px;border-top:1px solid var(--line);text-decoration:none;color:var(--tx)}
 .links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* մուգ զմրուխտե կանաչ */
+:root,:root[data-theme=light]{--bg:#bcd3bd;--card:#fbf7ea;--tx:#14301f;--mut:#4a6352;--ac:#1b5e3f;--line:#c9d8c4;--warn:#f8e9bd;--wine:#0f4a30;--gold:#c29335;--top:#14482f}
+:root[data-theme=light] header,:root[data-theme=light] #tabs{background:var(--top)}
+:root[data-theme=light] #tabs a{color:#f6eccd}
+:root[data-theme=light] header button,:root[data-theme=light] header .btn{background:#fbf7ea}
+:root[data-theme=light] .tile{background:linear-gradient(160deg,#1f6b47,#14482f);color:#fdf6df}
+:root[data-theme=light] .group summary{background:#1b5e3f;color:#fdf6df}
+:root[data-theme=light] .group summary small{color:#e6d9ae}
+:root[data-theme=light] button.on,:root[data-theme=light] nav a.on{background:#1b5e3f;color:#fdf6df}
