@@ -15,7 +15,7 @@ window.askFind=function(q){
       return {...r.x,snip:(i?'…':'')+plain.slice(i===plain.length-60?0:i,(i===plain.length-60?0:i)+170)+'…'}});
 };
 window.askBox=function(el){
-  el.innerHTML=`<div class="card ask"><h3>❓ Մասնագետի հարցը</h3><form><input type="search" placeholder="Օրինակ՝ Redmi-ն չի լիցքավորում, ինչ ստուգեմ" aria-label="Ձեր հարցը"><button class="on">Փնտրել</button></form><p class="chips">${['Չի միանում','Չի լիցքավորում','Ջուր է մտել','Տաքանում է','Սև էկրան','Մարտկոցի գին'].map(c=>`<button type="button">${c}</button>`).join('')}</p><div class="answers" aria-live="polite"></div></div>`;
+  el.innerHTML=`<div class="card ask"><h3>Ի՞նչ ենք վերանորոգում այսօր</h3><form><input type="search" placeholder="Օրինակ՝ Redmi-ն չի լիցքավորում, ինչ ստուգեմ" aria-label="Ձեր հարցը"><button class="on">Փնտրել</button></form><p class="chips">${['Չի միանում','Չի լիցքավորում','Ջուր է մտել','Տաքանում է','Սև էկրան','Մարտկոցի գին'].map(c=>`<button type="button">${c}</button>`).join('')}</p><div class="answers" aria-live="polite"></div></div>`;
   const f=el.querySelector('form'),inp=el.querySelector('input'),out=el.querySelector('.answers');
   const go=()=>{const q=inp.value.trim();if(!q){out.innerHTML='';return}
     const r=askFind(q),e=encodeURIComponent(q),ai=encodeURIComponent('Ես հեռախոս վերանորոգող եմ։ Պատասխանիր հայերեն, քայլ առ քայլ, նշիր անվտանգության ռիսկերը։ Հարց՝ '+q);
