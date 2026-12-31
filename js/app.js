@@ -28,8 +28,8 @@ function render(){
     main.innerHTML='<h1>👍 Հավանած էջերը</h1>'+(flat.filter(x=>likes.has(x.key)).map(x=>`<a class="card" style="display:block" href="${href(x.s,x.p)}">${x.p.title}</a>`).join('')||'<p>Դեռ չկան։ Էջի ներքևում սեղմեք «Հավանել»։</p>');
   }else if(!s){
     const n=flat.filter(x=>done.has(x.key)).length;
-    const G=[['🔧 Վերանորոգել',['diag','board','guides','os','qa']],['🎓 Սովորել',['safety','basics','struct','comp','schemes','pro','exam','interactive']],['🛒 Գնել',['shoptools','shopparts','tools']],['📚 Տեղեկատու',['models','dict','app','sources']]];
-    const big=[['#/interactive/tree','🩺','Ախտորոշել'],['#/models/find','📱','Մոդելներ'],['#/shopparts','📦','Զապչաստ'],['#/shoptools','🧰','Գործիքներ'],['#/schemes','🗺️','Սխեմաներ'],['#/exam','🎓','Թեստ']];
+    const G=[['🔧 Վերանորոգել',['diag','board','guides','os','qa']],['🎓 Սովորել',['safety','basics','struct','comp','schemes','pro','exam','interactive']],['🛒 Գնել',['buy','shoptools','shopparts','tools']],['📚 Տեղեկատու',['models','dict','app','sources']]];
+    const big=[['#/interactive/tree','🩺','Ախտորոշել'],['#/models/find','📱','Մոդելներ'],['#/shopparts','📦','Զապչաստ'],['#/buy','📍','Որտեղ գնել'],['#/shoptools','🧰','Գործիքներ'],['#/schemes','🗺️','Սխեմաներ'],['#/exam','🎓','Թեստ'],['#/safety','⚠️','Անվտանգություն'],['#/dict','📖','Բառարան']];
     main.innerHTML=`<div class="hero"><h1>Ի՞նչ ենք վերանորոգում այսօր</h1><p>Հարցրեք, ախտորոշեք կամ գտեք ձեր մոդելը</p><div id="askbox"></div></div>
     <div class="stats"><a href="#/liked">👍 <b>${likes.size}</b><small>Հավանած</small></a><a href="#/exam">🎓 <b>${n}</b><small>Ուսումնասիրած</small></a></div>
     <div class="daily"><b>🌿 Օրվա խորհուրդը</b><p>${TIPS[Math.floor(Date.now()/864e5)%TIPS.length]}</p></div>
