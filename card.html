@@ -17,20 +17,34 @@
 .qr{width:190px;max-width:60%;border-radius:12px}
 a.btn,button{display:block;width:100%;margin-top:10px;padding:13px;border:2px solid #4f7a63;border-radius:14px;font:inherit;text-decoration:none;cursor:pointer;background:#fff;color:#24362b}
 a.btn{background:#4f7a63;color:#fff}
+h2{font-size:20px;margin:0 0 8px}ul.srv{text-align:left;line-height:1.5}ul.srv li{padding:8px 10px;border-bottom:1px solid #cdd8ce}
+.c{position:relative}#send{position:absolute;top:12px;right:12px;width:52px;height:52px;margin:0;padding:0;border-radius:50%;font-size:26px;line-height:1}
 </style>
 </head>
 <body>
 <div class="c">
+  <button id="send" aria-label="Ուղարկել վիզիտկան">↪️</button>
   <div class="top"><img src="icons/icon-192.png" alt=""><h1>ՀեռաՎարպետ</h1><p>Հեռախոսների վերանորոգման ուղեցույց</p></div>
   <div class="b">
-    <ul><li>🩺 Ախտորոշում քայլ առ քայլ</li><li>📱 Մոդելների որոնիչ</li><li>📦 Գործիքներ և զապչաստ</li><li>🌐 Տերմինները՝ հայերեն, ռուսերեն, անգլերեն</li></ul>
+    <h2>Ծառայություններ</h2>
+    <ul class="srv">
+      <li>🩺 Անսարքության ախտորոշում՝ քայլ առ քայլ</li>
+      <li>🔧 Վերանորոգման ուղեցույցներ</li>
+      <li>🗺️ Սխեմաներ և չափումներ</li>
+      <li>📱 Հեռախոսի մոդելի որոնում</li>
+      <li>📦 Գործիքների և զապչաստի տեղեկատու</li>
+      <li>🛒 Որտեղից և ինչպես գնել</li>
+      <li>🗂️ Վերանորոգման քարտ և ծախսի հաշվիչ</li>
+      <li>🎓 Թեստեր և ուսումնական դեպքեր</li>
+      <li>🌐 Տերմիններ՝ հայերեն, ռուսերեն, անգլերեն</li>
+    </ul>
     <img class="qr" src="icons/qr.png" alt="Կայքի QR կոդ">
     <a class="btn" href="./">Բացել կայքը</a>
-    <button id="s">↪️ Կիսվել վիզիտկայով</button>
+    <button id="s">↪️ Ուղարկել վիզիտկան</button>
   </div>
 </div>
 <script>
-document.getElementById('s').onclick=async e=>{const d={title:'ՀեռաՎարպետ',url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);e.target.textContent='✓ Հղումը պատճենվեց'}}catch(x){}};
+document.getElementById('send').onclick=document.getElementById('s').onclick=async e=>{const d={title:'ՀեռաՎարպետ',url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);document.getElementById('s').textContent='✓ Հղումը պատճենվեց'}}catch(x){}};
 </script>
 </body>
 </html>
