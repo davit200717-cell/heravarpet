@@ -8,17 +8,21 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📱</text></svg>">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<meta name="theme-color" content="#3563e9">
+<meta name="theme-color" content="#0f3d2e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ՀեռաՎարպետ">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <button id="menuBtn" aria-label="Մենյու">☰</button>
-  <a href="#/" class="logo"><span class="mark">📱</span><span class="name">Հեռա<b>Վարպետ</b></span></a>
+  <a href="#/" class="logo"><img src="icons/icon-192.png" alt=""><span class="name">Հեռա<b>Վարպետ</b></span></a>
+  <button id="back" aria-label="Հետ">↩️</button>
+  <a id="home" class="btn" href="#/" aria-label="Գլխավոր">🏠</a>
   <input id="search" type="search" placeholder="Որոնում…  ( / )" autocomplete="off">
-  <button id="theme" aria-label="Լույս / մութ">🌓</button>
+  <button id="theme" aria-label="Ցերեկ / գիշեր">☀/☾</button>
+  <button id="share" aria-label="Կիսվել">↪️</button>
 </header>
 <div class="layout">
   <nav id="nav"></nav>
@@ -42,7 +46,9 @@
 <script src="js/pro.js"></script>
 <script src="js/finder.js"></script>
 <script src="js/exam.js"></script>
+<script src="js/shop.js"></script>
 <script src="js/install.js"></script>
+<script src="js/ask.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
