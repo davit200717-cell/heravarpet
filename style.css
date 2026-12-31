@@ -137,3 +137,11 @@ textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid va
 :root[data-theme=light] .group summary{background:#1b5e3f;color:#fdf6df}
 :root[data-theme=light] .group summary small{color:#e6d9ae}
 :root[data-theme=light] button.on,:root[data-theme=light] nav a.on{background:#1b5e3f;color:#fdf6df}
+/* բաց մոխրականաչ */
+:root,:root[data-theme=light]{--bg:#e3eae3;--card:#f8faf7;--tx:#24362b;--mut:#5d6f63;--ac:#3f6b53;--line:#cdd8ce;--wine:#4f7a63;--gold:#a9bba6;--top:#7d9c88}
+:root[data-theme=light] #tabs a{color:#fff}
+:root[data-theme=light] .tile{background:linear-gradient(160deg,#8fae9a,#6f917c);color:#fff}
+:root[data-theme=light] .group summary{background:#93b09e;color:#16271d}
+:root[data-theme=light] .group summary small{color:#2f4638}
+:root[data-theme=light] .group summary::after{color:#fff}
+:root[data-theme=light] button.on,:root[data-theme=light] nav a.on{background:#4f7a63;color:#fff}
