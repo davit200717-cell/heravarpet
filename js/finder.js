@@ -17,4 +17,4 @@ TOOLS.models=el=>{
 
 // մեծ ֆայլը բեռնվում է միայն երբ պետք է, որ կայքը արագ բացվի
 let modelsLoading;
-function loadModels(){return modelsLoading||(modelsLoading=new Promise(done=>{const x=document.createElement('script');x.src='js/models.js?v=20270104';x.onload=done;x.onerror=()=>{modelsLoading=null;x.remove();done()};document.body.appendChild(x)}))}
+function loadModels(){return modelsLoading||(modelsLoading=new Promise(done=>{const x=document.createElement('script');x.src='js/models.js?v=20270105';x.onload=done;x.onerror=()=>{modelsLoading=null;x.remove();done()};document.body.appendChild(x)}))}

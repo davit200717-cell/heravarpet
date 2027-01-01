@@ -10,7 +10,7 @@ document.getElementById('back').onclick=()=>history.back();
 document.getElementById('share').onclick=async e=>{const d={title:document.title,url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);e.target.textContent='✓';setTimeout(()=>e.target.textContent='↪️',1500)}}catch(x){}};
 // միայն ցերեկ և գիշեր
 const tb=document.getElementById('theme');
-const theme=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'☀️':'🌙';tb.setAttribute('aria-label',t==='dark'?'Ցերեկային տեսք':'Գիշերային տեսք');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#1f3d2b':'#527460'};
+const theme=t=>{document.documentElement.dataset.theme=t;tb.textContent=t==='dark'?'☀️':'🌙';tb.setAttribute('aria-label',t==='dark'?'Ցերեկային տեսք':'Գիշերային տեսք');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#18261d':'#ffffff'};
 const saved=store.get('theme');
 theme(saved==='dark'||saved==='light'?saved:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
 tb.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';theme(t);store.set('theme',t)};
