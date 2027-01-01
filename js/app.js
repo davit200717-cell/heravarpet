@@ -40,10 +40,9 @@ function render(){
     main.innerHTML=`<div class="home"><div id="askbox"></div>
     <div class="tiles">${big.map(([h,i,t])=>`<a class="tile" href="${h}"><span>${i}</span>${t}</a>`).join('')}</div>
     <h2>Բոլոր բաժինները</h2>${G.map(([i,t,ids])=>`<details class="group"><summary><span>${i}</span>${t}<small>${ids.length}</small></summary>${ids.map(id=>SITE.find(x=>x.id===id)).filter(Boolean).map(x=>`<a href="${href(x)}"><span>${x.icon}</span>${x.title}</a>`).join('')}</details>`).join('')}
-    <p class="links"><a href="#/liked">👍 Հավանած (${likes.size})</a><a href="#/learn/progress">📈 Իմ առաջընթացը</a></p><p class="vcard"><button id="update">🔄 Թարմացնել ծրագիրը</button></p><p class="vcard"><a href="card.html">💳 Վիզիտկա</a><button id="sendcard">Ուղարկել ↪️</button></p></div>`;
+    <p class="links"><a href="#/liked">👍 Հավանած (${likes.size})</a><a href="#/learn/progress">📈 Իմ առաջընթացը</a></p><p class="vcard"><button id="update">🔄 Թարմացնել ծրագիրը</button></p></div>`;
     askBox(main.querySelector('#askbox'));
     main.querySelector('#update').onclick=async e=>{e.target.textContent='Թարմացվում է…';try{const files=['./',...[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(x=>x.src||x.href)];await Promise.all(files.map(u=>fetch(u,{cache:'reload'})))}catch(x){}location.replace(location.pathname+'?t='+Date.now()+'#/')};
-    main.querySelector('#sendcard').onclick=async e=>{const u=new URL('card.html',location.href).href;try{if(navigator.share)await navigator.share({title:'ՀեռաՎարպետ',url:u});else{await navigator.clipboard.writeText(u);e.target.textContent='✓ Հղումը պատճենվեց'}}catch(x){}};
   }else if(!p){
     main.innerHTML=`<h1>${s.icon} ${s.title}</h1><p>${s.intro}</p><div class="grid">${s.pages.map(y=>`<a class="card" href="${href(s,y)}"><b>${y.title}</b>${done.has(s.id+'/'+y.id)?' <span class="ok">✓</span>':''}</a>`).join('')}</div>`;
   }else{
