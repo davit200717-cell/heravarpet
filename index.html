@@ -11,17 +11,17 @@
 <meta name="theme-color" content="#0f3d2e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ՀեռաՎարպետ">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Armenian:wght@400;600;700&display=swap">
+<link rel="preload" href="fonts/ArianAMU.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <button id="menuBtn" aria-label="Մենյու">☰</button>
+  <a id="home" class="btn" href="#/" aria-label="Գլխավոր">🏠</a>
   <a href="#/" class="logo"><img src="icons/icon-192.png" alt=""><span class="name">Հեռա<b>Վարպետ</b></span></a>
   <button id="back" aria-label="Հետ">↩️</button>
-  <a id="home" class="btn" href="#/" aria-label="Գլխավոր">🏠</a>
   <input id="search" type="search" placeholder="Որոնում…  ( / )" autocomplete="off">
-  <button id="theme" aria-label="Ընտրել գույնը">🎨</button>
+  <button id="theme" aria-label="Գիշերային տեսք">🌙</button>
   <button id="share" aria-label="Կիսվել">↪️</button>
 </header>
 <div class="layout">
@@ -37,7 +37,6 @@
   <a href="#/dict">📖<small>Բառարան</small></a>
 </div>
 <script src="js/images.js"></script>
-<script src="js/models.js"></script>
 <script src="js/data1.js"></script>
 <script src="js/data2.js"></script>
 <script src="js/data3.js"></script>

@@ -70,8 +70,8 @@ svg text.lbl{font-size:11px;fill:var(--ac)}
 h1{color:var(--tx)}.hero h1{color:#fff}
 @media(max-width:860px){.tiles{grid-template-columns:repeat(3,1fr)}.ask form{flex-direction:column}}
 /* տեսքը՝ ինչպես «Աստվածաշունչ» կայքում */
-@font-face{font-family:"Arian AMU";src:url("fonts/ArianAMU.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Arian AMU";font-weight:bold;src:url("fonts/ArianAMU-Bold.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Arian AMU";src:url("fonts/ArianAMU.woff") format("woff");font-display:swap}
+@font-face{font-family:"Arian AMU";font-weight:bold;src:url("fonts/ArianAMU-Bold.woff") format("woff");font-display:swap}
 :root,:root[data-theme=light]{--bg:#d3ffae;--card:#eaffd6;--tx:#124a26;--mut:#2f6b43;--ac:#17663b;--line:#8fe36a;--warn:#fdf0b8;--wine:#7a1f2b;--gold:#b88a22;--top:#a6e27c}
 :root[data-theme=dark]{--bg:#3f9142;--card:#4ca34c;--tx:#fff;--mut:#effbe8;--ac:#e4ffc9;--line:#8fd683;--warn:#2f6f2f;--wine:#ffe394;--gold:#e6c36a;--top:#2c6e31;--bad:#ffd2cc;--ok:#fff3a0;color-scheme:light}
 body{font-family:"Arian AMU","Noto Serif Armenian",Sylfaen,serif;font-size:18px}
@@ -100,16 +100,13 @@ button.on,nav a.on{background:var(--wine);color:#fff3d6;border-color:var(--gold)
 .daily{background:#ecd9b5;color:#3d2b10;border:3px solid var(--gold);border-radius:18px;padding:14px;margin-top:12px;text-align:center}
 .daily b{color:#7a1f2b}.daily p{margin:6px 0 0}
 #tabs{background:var(--top);border-top:3px solid var(--gold)}
-@media(max-width:860px){nav{top:66px;background:var(--card)}header{padding:0 8px}header img{width:40px;height:40px}#search{width:0}header #menuBtn,header button,header .btn{min-width:40px;padding:2px 6px}#home{display:none}}
+@media(max-width:860px){nav{top:66px;background:var(--card)}header{padding:0 8px}header img{width:40px;height:40px}#search{width:0}header #menuBtn,header button,header .btn{min-width:40px;padding:2px 6px}}
 .badge{display:inline-block;font-size:12px;border-radius:99px;padding:1px 10px;text-decoration:none;white-space:nowrap}
 .badge.no{background:#ffe0b2;color:#6b3500}.badge.src{background:#c8e6ff;color:#0a3a63;white-space:normal}
 .form label{display:block;margin:6px 0;font-size:15px}.form input:not([type=checkbox]),.form textarea{display:block;width:100%}
 textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
 @media print{header,nav,#tabs,.pager{display:none!important}}
 /* լրացուցիչ գույներ */
-:root[data-theme=carrot]{--bg:#ffd9a8;--card:#fff0db;--tx:#4a2400;--mut:#7a4a1c;--ac:#a94f00;--line:#f5b46a;--warn:#ffe9a8;--wine:#8a2f00;--gold:#e8740c;--top:#ff9f43}
-:root[data-theme=brown]{--bg:#d9c3a9;--card:#f1e3d0;--tx:#3b2415;--mut:#6b4a33;--ac:#6d3f1f;--line:#c4a585;--warn:#f7e2b0;--wine:#5c2e12;--gold:#8b5a2b;--top:#b98a62}
-:root[data-theme=grey]{--bg:#d8dbe0;--card:#eef0f3;--tx:#1f252d;--mut:#4d5662;--ac:#2f4a6d;--line:#bcc1c9;--warn:#f6ecc4;--wine:#2d3440;--gold:#6f7886;--top:#b9bec6}
 #palette{position:fixed;top:70px;right:8px;z-index:10;display:flex;flex-direction:column;gap:6px;padding:10px;background:var(--card);border:2px solid var(--gold);border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #palette[hidden]{display:none}
 #palette button{display:flex;align-items:center;gap:10px;text-align:left}
@@ -151,7 +148,7 @@ textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid va
 #langmenu [aria-pressed=true]{border:3px solid var(--wine);font-weight:bold}
 @media(max-width:600px){header .logo .name{display:none}header{gap:4px}header button,header .btn{padding-left:6px;padding-right:6px}#search{min-width:0}}
 select{max-width:100%}
-@media(max-width:600px){header #home{display:none}}
+@media(max-width:600px){}
 .vcard{display:flex;gap:10px}
 .vcard a,.vcard button{flex:1;display:flex;align-items:center;justify-content:center;padding:14px;border:2px solid var(--wine);border-radius:16px;font:inherit;font-weight:bold;text-decoration:none;background:var(--card);color:var(--tx)}
 .vcard button{background:var(--wine);color:#fff}
@@ -163,3 +160,5 @@ select{max-width:100%}
 :root[data-theme=light] .tile{background:linear-gradient(160deg,#557e65,#456b55)}
 :root[data-theme=light] header,:root[data-theme=light] #tabs{background:#527460}
 :root[data-theme=light] .ask button[type=submit],:root[data-theme=light] .ask form button,:root[data-theme=light] .vcard button{background:#456b55;background-image:none;color:#fff;border-color:#456b55}
+header{gap:4px}@media(max-width:600px){header button,header .btn{min-width:38px;padding-left:5px;padding-right:5px}#search{flex:1;min-width:60px}}
+.tips li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;list-style:none}ul.tips{padding:0}

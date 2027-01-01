@@ -2,7 +2,7 @@
 SITE.find(s=>s.id==='models').pages.unshift({id:'find',title:'🔎 Բոլոր մոդելները',html:'<div data-tool="models"></div>'});
 TOOLS.models=el=>{
   const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-  if(!window.MODELS){el.innerHTML='<p>Մոդելների բազան չբեռնվեց։</p>';return}
+  if(!window.MODELS){el.innerHTML='<p>Մոդելների բազան բեռնվում է…</p>';loadModels().then(()=>window.MODELS?TOOLS.models(el):el.innerHTML='<p>Մոդելների բազան չբեռնվեց։ Թարմացրեք էջը։</p>');return}
   const brands=[...new Set(MODELS.map(m=>m[1]))].sort();
   const PAGE={Samsung:'samsung',Apple:'apple',Xiaomi:'xiaomi',POCO:'xiaomi',Redmi:'redmi',Huawei:'huawei',Honor:'honor',Motorola:'moto',Google:'pixel'};
   el.innerHTML=`<div class="filters"><input type="search" placeholder="Մոդել, օր. Galaxy S21, iPhone 13…"><select><option value="">Բոլոր ապրանքանիշերը (${MODELS.length})</option>${brands.map(b=>`<option value="${esc(b)}">${esc(b)} (${MODELS.filter(m=>m[1]===b).length})</option>`).join('')}</select></div><p class="cap"></p><div class="grid"></div><p><button class="more">Ցույց տալ ավելին</button></p><p class="cap">Տվյալները՝ <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> (CC0), նկարները՝ Wikimedia Commons։ Ցանկը կարող է թերի լինել։</p>`;
@@ -14,3 +14,7 @@ TOOLS.models=el=>{
   };
   inp.oninput=sel.onchange=()=>{n=24;draw()};more.onclick=()=>{n+=48;draw()};draw();
 };
+
+// մեծ ֆայլը բեռնվում է միայն երբ պետք է, որ կայքը արագ բացվի
+let modelsLoading;
+function loadModels(){return modelsLoading||(modelsLoading=new Promise(done=>{const x=document.createElement('script');x.src='js/models.js';x.onload=done;x.onerror=()=>{modelsLoading=null;x.remove();done()};document.body.appendChild(x)}))}
