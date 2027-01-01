@@ -162,3 +162,6 @@ select{max-width:100%}
 :root[data-theme=light] .ask button[type=submit],:root[data-theme=light] .ask form button,:root[data-theme=light] .vcard button{background:#456b55;background-image:none;color:#fff;border-color:#456b55}
 header{gap:4px}@media(max-width:600px){header button,header .btn{min-width:38px;padding-left:5px;padding-right:5px}#search{flex:1;min-width:60px}}
 .tips li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;list-style:none}ul.tips{padding:0}
+/* կոճակների շարքը վերևում՝ երկրորդ տող */
+@media(max-width:860px){#tabs{position:sticky;top:66px;bottom:auto;border-top:0;border-bottom:3px solid var(--gold)}
+nav{top:124px;height:auto}main{padding-bottom:16px}}
