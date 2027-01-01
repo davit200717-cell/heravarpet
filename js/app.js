@@ -27,11 +27,14 @@ function badge(s,p){
   const src=['docs','sources','shoptools','shopparts','buy'].some(k=>k===s.id||k===p.id);
   return src?'<a class="badge src" href="#/ref/status">աղբյուրով, մասնագետը չի ստուգել</a>':'<a class="badge no" href="#/ref/status">չստուգված</a>';
 }
+// «Հետ» գնալիս որոնումն ու բացված խմբերը չեն կորում
+const ui={groups:new Set(),q:''};
 function render(){
   const [,sid,pid]=location.hash.split('/');
   const s=SITE.find(x=>x.id===sid),p=s&&(s.pages.find(x=>x.id===pid)||(s.pages.length===1?s.pages[0]:null));
   nav.innerHTML='<a href="#/">🏠 Գլխավոր</a>'+SITE.map(x=>`<a href="${href(x)}" class="${x===s&&!p?'on':''}">${x.icon} ${x.title}</a>`+(x===s&&x.pages.length>1?x.pages.map(y=>`<a class="sub ${y===p?'on':''} ${done.has(x.id+'/'+y.id)?'done':''}" href="${href(x,y)}">${y.title}</a>`).join(''):'')).join('');
   nav.classList.remove('open');search.value='';
+  if(!location.hash.slice(2)&&ui.q){search.value=ui.q;search.oninput();return}
   if(sid==='liked'){
     main.innerHTML='<h1>👍 Հավանած էջերը</h1>'+(flat.filter(x=>likes.has(x.key)).map(x=>`<a class="card" style="display:block" href="${href(x.s,x.p)}">${x.p.title}</a>`).join('')||'<p>Դեռ չկան։ Էջի ներքևում սեղմեք «Հավանել»։</p>');
   }else if(!s){
@@ -40,8 +43,9 @@ function render(){
     main.innerHTML=`<div class="home"><div id="askbox"></div>
     <div class="tiles">${big.map(([h,i,t])=>`<a class="tile" href="${h}"><span>${i}</span>${t}</a>`).join('')}</div>
     <h2>Բոլոր բաժինները</h2>${G.map(([i,t,ids])=>`<details class="group"><summary><span>${i}</span>${t}<small>${ids.length}</small></summary>${ids.map(id=>SITE.find(x=>x.id===id)).filter(Boolean).map(x=>`<a href="${href(x)}"><span>${x.icon}</span>${x.title}</a>`).join('')}</details>`).join('')}
-    <p class="links"><a href="#/liked">👍 Հավանած (${likes.size})</a><a href="#/learn/progress">📈 Իմ առաջընթացը</a></p><p class="vcard"><button id="update">🔄 Թարմացնել ծրագիրը</button></p></div>`;
+    <p class="links"><a href="#/liked">👍 Հավանած (${likes.size})</a><a href="#/learn/progress">📈 Իմ առաջընթացը</a></p><p class="vcard"><button id="update">🔄 Թարմացնել հավելվածը</button></p></div>`;
     askBox(main.querySelector('#askbox'));
+    main.querySelectorAll('details.group').forEach((d,i)=>{d.open=ui.groups.has(i);d.ontoggle=()=>d.open?ui.groups.add(i):ui.groups.delete(i)});
     main.querySelector('#update').onclick=async e=>{e.target.textContent='Թարմացվում է…';try{const files=['./',...[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(x=>x.src||x.href)];await Promise.all(files.map(u=>fetch(u,{cache:'reload'})))}catch(x){}location.replace(location.pathname+'?t='+Date.now()+'#/')};
   }else if(!p){
     main.innerHTML=`<h1>${s.icon} ${s.title}</h1><p>${s.intro}</p><div class="grid">${s.pages.map(y=>`<a class="card" href="${href(s,y)}"><b>${y.title}</b>${done.has(s.id+'/'+y.id)?' <span class="ok">✓</span>':''}</a>`).join('')}</div>`;
@@ -55,12 +59,16 @@ function render(){
   images();scrollTo(0,0);
 }
 search.oninput=()=>{
-  const q=search.value.trim().toLowerCase();if(!q){render();return}
+  const q=search.value.trim().toLowerCase();ui.q=location.hash.slice(2)?'':search.value;if(!q){render();return}
   if(!window.MODELS)loadModels().then(()=>{if(search.value.trim())search.oninput()});
-  const r=flat.filter(x=>x.text.includes(q)),m=(window.MODELS||[]).filter(x=>x[0].toLowerCase().includes(q)).slice(0,8);
+  const alt=(window.SYN||{})[q]||q,r=flat.filter(x=>x.text.includes(q)||x.text.includes(alt)),m=window.MODELS?modelSearch(MODELS,q).slice(0,8):[];
   main.innerHTML=`<h1>Որոնման արդյունք (${r.length})</h1>`+(r.map(x=>`<a class="card" style="display:block;text-decoration:none" href="${href(x.s,x.p)}"><b>${x.p.title}</b> <small class="cap">${x.s.title}</small></a>`).join('')||'<p>Էջերում ոչինչ չգտնվեց։</p>')+(m.length?`<h2>Մոդելներ</h2><p>${m.map(x=>x[0].replace(/</g,'&lt;')).join(' · ')}</p><p><a href="#/models/find">Բացել մոդելների որոնիչը →</a></p>`:'');
 };
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();search.focus()}});
-document.getElementById('menuBtn').onclick=()=>nav.classList.toggle('open');
+const menuBtn=document.getElementById('menuBtn');
+menuBtn.onclick=()=>nav.classList.toggle('open');
+addEventListener('click',e=>{if(!nav.contains(e.target)&&!menuBtn.contains(e.target))nav.classList.remove('open')});
+// նույն հասցեի հղումը սեղմելիս hashchange չի լինում, ուստի էջը նորից ենք կառուցում
+addEventListener('click',e=>{const x=e.target.closest('a[href^="#"]');if(!x)return;const h=x.getAttribute('href');if(h==='#/')ui.q='';if(h===(location.hash||'#/')){e.preventDefault();ui.q='';render()}});
 addEventListener('hashchange',render);
 render();
