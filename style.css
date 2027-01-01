@@ -157,3 +157,9 @@ select{max-width:100%}
 .vcard button{background:var(--wine);color:#fff}
 :root[data-theme=dark] .vcard button{color:#173a1b}
 @media(max-width:420px){header .logo{display:none}}
+/* ընթեռնելիություն. գիշերը՝ իսկապես մուգ, ցերեկը՝ ավելի հստակ կոճակներ */
+:root[data-theme=dark]{--bg:#14241b;--card:#1d3427;--tx:#eef6ee;--mut:#b9cdbd;--ac:#a8e6b0;--line:#35543f;--wine:#ffe394;--gold:#b89a4a;--top:#1f3d2b}
+:root[data-theme=dark] .tile,:root[data-theme=dark] .group summary{background:#24422f;color:#eef6ee}
+:root[data-theme=light] .tile{background:linear-gradient(160deg,#557e65,#456b55)}
+:root[data-theme=light] header,:root[data-theme=light] #tabs{background:#527460}
+:root[data-theme=light] .ask button[type=submit],:root[data-theme=light] .ask form button,:root[data-theme=light] .vcard button{background:#456b55;background-image:none;color:#fff;border-color:#456b55}

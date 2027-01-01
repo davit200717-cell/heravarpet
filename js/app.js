@@ -9,7 +9,7 @@ const likes=new Set((store.get('likes')||'').split(',').filter(Boolean));
 const TIPS=['Բացելուց առաջ գրանցեք, թե ինչն է աշխատում։','Նախ անջատեք մարտկոցի կոնեկտորը, հետո մնացածը։','Փքված մարտկոցը մի լիցքավորեք։','Ω և բզզիչ ռեժիմները՝ միայն անջատած պլատայի վրա։','Ջրից հետո մի լիցքավորեք։ Բրինձը չի օգնում։','Պտուտակները դասավորեք ըստ տեղի։','Նոր էկրանը ստուգեք մինչև սոսնձելը։','Հավանական պատճառը դեռ հաստատված անսարքություն չէ։'];
 document.getElementById('back').onclick=()=>history.back();
 document.getElementById('share').onclick=async e=>{const d={title:document.title,url:location.href};try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);e.target.textContent='✓';setTimeout(()=>e.target.textContent='↪️',1500)}}catch(x){}};
-const THEMES=[['light','Կանաչ','#7d9c88'],['carrot','Գազարագույն','#ff9f43'],['brown','Շագանակագույն','#a47551'],['grey','Մոխրագույն','#b9bec6'],['dark','Գիշեր','#2c6e31']];
+const THEMES=[['light','Կանաչ','#7d9c88'],['carrot','Գազարագույն','#ff9f43'],['brown','Շագանակագույն','#a47551'],['grey','Մոխրագույն','#b9bec6'],['dark','Գիշեր','#1f3d2b']];
 const theme=t=>{document.documentElement.dataset.theme=t;const c=THEMES.find(x=>x[0]===t);const m=document.querySelector('meta[name=theme-color]');if(c&&m)m.content=c[2]};
 const saved=store.get('theme');
 theme(THEMES.some(x=>x[0]===saved)?saved:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
